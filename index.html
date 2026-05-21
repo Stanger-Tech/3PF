@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentoria 3PF's - Sua Aprovação em 6 Meses</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --red-primary: #D42026;
+            --red-dark: #990011;
+            --black-bg: #1A1A1A;
+            --gray-dark: #2A2A2A;
+            --gray-medium: #4A4A4A;
+            --gold-accent: #FFB800;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--white);
+            color: var(--black-bg);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, var(--black-bg) 0%, var(--gray-dark) 100%);
+            color: var(--white);
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: var(--red-primary);
+            clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%);
+            opacity: 0.9;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero-label {
+            background: var(--gold-accent);
+            color: var(--black-bg);
+            display: inline-block;
+            padding: 8px 20px;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 56px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 span {
+            color: var(--gold-accent);
+        }
+
+        .hero-subtitle {
+            font-size: 22px;
+            font-weight: 500;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            background: var(--red-primary);
+            color: var(--white);
+            padding: 20px 50px;
+            font-size: 18px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-button:hover {
+            background: var(--red-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 32, 38, 0.3);
+        }
+
+        /* PROBLEMA SECTION */
+        .problema {
+            padding: 80px 20px;
+            background: #F8F8F8;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 42px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 20px;
+            color: var(--gray-medium);
+            margin-bottom: 60px;
+        }
+
+        .problema-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .problema-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-left: 5px solid var(--red-primary);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .problema-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .problema-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--red-dark);
+        }
+
+        /* SOLUÇÃO 3PF */
+        .solucao {
+            padding: 100px 20px;
+            background: linear-gradient(135deg, var(--red-dark) 0%, var(--red-primary) 100%);
+            color: var(--white);
+        }
+
+        .solucao .section-title {
+            color: var(--white);
+        }
+
+        .solucao-destaque {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 50px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 50px;
+        }
+
+        .solucao-destaque h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .solucao-destaque p {
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .pilares {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .pilar {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .pilar:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.05);
+        }
+
+        .pilar-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gold-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--black-bg);
+        }
+
+        .pilar h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        /* MENTORES */
+        .mentores {
+            padding: 80px 20px;
+            background: var(--white);
+        }
+
+        .mentores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .mentor-card {
+            background: linear-gradient(135deg, var(--black-bg) 0%, var(--gray-dark) 100%);
+            padding: 40px;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mentor-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--gold-accent);
+        }
+
+        .mentor-card h3 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .mentor-cargo {
+            color: var(--gold-accent);
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .mentor-card p {
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        /* BENEFÍCIOS */
+        .beneficios {
+            padding: 80px 20px;
+            background: #F8F8F8;
+        }
+
+        .beneficios-lista {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 60px;
+        }
+
+        .beneficio-item {
+            display: flex;
+            gap: 20px;
+            background: var(--white);
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .beneficio-numero {
+            flex-shrink: 0;
+            width: 50px;
+            height: 50px;
+            background: var(--red-primary);
+            color: var(--white);
+            font-size: 24px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .beneficio-texto h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        /* INVESTIMENTO */
+        .investimento {
+            padding: 100px 20px;
+            background: var(--black-bg);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .preco-box {
+            max-width: 600px;
+            margin: 60px auto;
+            background: var(--gray-dark);
+            padding: 60px 40px;
+            border: 3px solid var(--gold-accent);
+        }
+
+        .preco-destaque {
+            font-size: 18px;
+            color: var(--gold-accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .preco-valor {
+            font-size: 64px;
+            font-weight: 900;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .preco-parcelas {
+            font-size: 24px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .garantia {
+            background: rgba(255, 184, 0, 0.1);
+            padding: 30px;
+            margin-top: 40px;
+            border: 2px solid var(--gold-accent);
+        }
+
+        .garantia h3 {
+            color: var(--gold-accent);
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        /* URGÊNCIA */
+        .urgencia {
+            padding: 60px 20px;
+            background: var(--red-primary);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .urgencia h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 36px;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .urgencia p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* FOOTER */
+        .footer {
+            padding: 40px 20px;
+            background: var(--black-bg);
+            color: var(--white);
+            text-align: center;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero-subtitle {
+                font-size: 18px;
+            }
+            
+            .section-title {
+                font-size: 32px;
+            }
+            
+            .preco-valor {
+                font-size: 48px;
+            }
+        }
+
+        /* ANIMAÇÕES */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content fade-in">
+                <div class="hero-label">✓ Vagas Limitadas</div>
+                <h1>
+                    Saia da <span>ESTAGNAÇÃO</span> e conquiste sua aprovação na PF em 6 meses
+                </h1>
+                <p class="hero-subtitle">
+                    A única mentoria conduzida por 3 servidores da Polícia Federal que une estratégia, preparação física e mentalidade para transformar candidatos travados em aprovados de alto desempenho.
+                </p>
+                <a href="#investimento" class="cta-button">QUERO MINHA VAGA AGORA</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROBLEMA -->
+    <section class="problema">
+        <div class="container">
+            <h2 class="section-title">Você está nessa situação?</h2>
+            <p class="section-subtitle">Se você se identifica com 2 ou mais dessas situações, essa mentoria é para você</p>
+            
+            <div class="problema-grid">
+                <div class="problema-card">
+                    <h3>📚 Estuda há mais de 1 ano sem ver progresso real</h3>
+                    <p>Você dedica tempo aos estudos, mas os resultados não aparecem. Parece que está girando em círculos sem sair do lugar.</p>
+                </div>
+                
+                <div class="problema-card">
+                    <h3>📊 Tem material, mas não sabe organizar</h3>
+                    <p>Acumulou cursos, apostilas e videoaulas, mas não consegue transformar isso em um plano de estudos que realmente funcione.</p>
+                </div>
+                
+                <div class="problema-card">
+                    <h3>😰 Sente que está travado e perdendo tempo</h3>
+                    <p>A sensação de estagnação te consome. Você vê os concursos passando e não sabe o que está fazendo de errado.</p>
+                </div>
+                
+                <div class="problema-card">
+                    <h3>💪 Não sabe como se preparar para o TAF</h3>
+                    <p>Academia convencional não prepara para os testes da PF. Você precisa de um protocolo específico e progressivo.</p>
+                </div>
+                
+                <div class="problema-card">
+                    <h3>✍️ Trava nas questões discursivas</h3>
+                    <p>Sabe que a discursiva é eliminatória, mas não tem feedback qualificado para melhorar sua escrita.</p>
+                </div>
+                
+                <div class="problema-card">
+                    <h3>🎯 Falta direcionamento e disciplina</h3>
+                    <p>Você precisa de alguém experiente para te guiar, cobrar resultados e te manter no caminho certo.</p>
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <a href="#investimento" class="cta-button">RESOLVER ISSO AGORA</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUÇÃO -->
+    <section class="solucao">
+        <div class="container">
+            <h2 class="section-title">A Solução: Mentoria 3PF's</h2>
+            
+            <div class="solucao-destaque">
+                <h2>O Sistema Tático de Aprovação</h2>
+                <p>
+                    Não é só mais um curso. É uma transformação completa com acompanhamento direto de 3 servidores da Polícia Federal que já viveram essa jornada e aprovaram centenas de candidatos.
+                </p>
+                <p style="margin-top: 20px;">
+                    <strong>Aqui você não estuda sozinho.</strong> Você tem mentores experientes trabalhando com você toda semana para garantir que você saia da estagnação e alcance performance de aprovado — mesmo depois de anos sem resultado.
+                </p>
+            </div>
+
+            <div class="pilares">
+                <div class="pilar">
+                    <div class="pilar-icon">1</div>
+                    <h3>Estratégia</h3>
+                    <p>Diagnóstico individual, trilha personalizada, planilhas de monitoramento e simulados estratégicos</p>
+                </div>
+                
+                <div class="pilar">
+                    <div class="pilar-icon">2</div>
+                    <h3>TAF Científico</h3>
+                    <p>Protocolo de aprovação progressivo do iniciante ao avançado com Valdinar Jr., PhD</p>
+                </div>
+                
+                <div class="pilar">
+                    <div class="pilar-icon">3</div>
+                    <h3>Discursiva</h3>
+                    <p>Sprint com correção estratégica individual para transformar sua escrita</p>
+                </div>
+                
+                <div class="pilar">
+                    <div class="pilar-icon">4</div>
+                    <h3>Mentalidade</h3>
+                    <p>Técnicas de foco, produtividade e apoio psicológico com Dra. Andreia (psicóloga)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENTORES -->
+    <section class="mentores">
+        <div class="container">
+            <h2 class="section-title">Seus Mentores</h2>
+            <p class="section-subtitle">3 servidores da PF com experiência comprovada</p>
+            
+            <div class="mentores-grid">
+                <div class="mentor-card">
+                    <h3>Dra. Andreia Stanger</h3>
+                    <div class="mentor-cargo">Perita Criminal Federal (aposentada)</div>
+                    <p><strong>Formação:</strong> Bacharel em Informática, Administração, Marketing Digital e Psicologia. Mestre e Doutora em Engenharia de Produção. Mestre em Criminalística.</p>
+                    <p style="margin-top: 15px;"><strong>Experiência:</strong> Trabalhou na Lava Jato (Curitiba), na Direção da PF, tutora da ANP e professora de pós-graduação. Centenas de mentorados aprovados desde 2019.</p>
+                </div>
+                
+                <div class="mentor-card">
+                    <h3>Dr. Valdinar Junior, PhD</h3>
+                    <div class="mentor-cargo">Técnico em Assuntos Educacionais/ANP</div>
+                    <p><strong>Especialidade:</strong> Referência em treinamento físico para Polícia Federal com mais de 20 anos de experiência.</p>
+                    <p style="margin-top: 15px;"><strong>Resultados:</strong> Mais de 9.000 policiais federais treinados. Protocolo científico de preparação para o TAF com evolução progressiva comprovada.</p>
+                </div>
+                
+                <div class="mentor-card">
+                    <h3>Péricles Barros</h3>
+                    <div class="mentor-cargo">Agente Administrativo da PF</div>
+                    <p><strong>Especialidade:</strong> Mentoria para questões discursivas com foco em concursos públicos. Revisor de autores de livros.</p>
+                    <p style="margin-top: 15px;"><strong>Método:</strong> Correções individualizadas que transformam a escrita do candidato e maximizam a pontuação nas bancas examinadoras.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFÍCIOS -->
+    <section class="beneficios">
+        <div class="container">
+            <h2 class="section-title">O Que Você Recebe</h2>
+            
+            <div class="beneficios-lista">
+                <div class="beneficio-item">
+                    <div class="beneficio-numero">1</div>
+                    <div class="beneficio-texto">
+                        <h4>Diagnóstico Individual + Plano de Guerra</h4>
+                        <p>Análise completa do seu momento e estratégia personalizada</p>
+                    </div>
+                </div>
+                
+                <div class="beneficio-item">
+                    <div class="beneficio-numero">2</div>
+                    <div class="beneficio-texto">
+                        <h4>Trilha de Estudo Personalizada</h4>
+                        <p>Plano sob medida para o seu concurso alvo</p>
+                    </div>
+                </div>
+                
+                <div class="beneficio-item">
+                    <div class="beneficio-numero">3</div>
+                    <div class="beneficio-texto">
+                        <h4>Planilha de Monitoramento</h4>
+                        <p>Acompanhamento semanal de performance e ajustes estratégicos</p>
+                    </div>
+                </div>
+                
+                <div class="beneficio-item">
+                    <div class="beneficio-numero">4</div>
+                    <div class="beneficio-texto">
+                        <h4>Sprint de Discursiva</h4>
+                        <p>Correção estratégica individual com feedback detalhado</p>
+                    </div>
+                </div>
+                
+                <div class="beneficio-item">
+                    <div class="beneficio-numero">5</div>
+                    <div class="beneficio-texto">
+                        <h4>Protocolo TAF Científico</h4>
+                        <p>Treinamento progressivo adaptado à sua realidade física</p>
+                    </div>
+                </div>
+                
+                <div class="beneficio-item">
+                    <div class="beneficio-numero">6</div>
+                    <div class="beneficio-texto">
+                        <h4>Mentoria Mental</h4>
+                        <p>Técnicas de foco, produtividade e gestão emocional</p>
+                    </div>
+                </div>
+                
+                <div class="beneficio-item">
+                    <div class="beneficio-numero">7</div>
+                    <div class="beneficio-texto">
+                        <h4>Simulados Estratégicos</h4>
+                        <p>Preparação específica para o seu concurso</p>
+                    </div>
+                </div>
+                
+                <div class="beneficio-item">
+                    <div class="beneficio-numero">8</div>
+                    <div class="beneficio-texto">
+                        <h4>Grupo de Elite</h4>
+                        <p>WhatsApp exclusivo + encontros semanais ao vivo via Zoom</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 60px;">
+                <p style="font-size: 22px; font-weight: 600; margin-bottom: 20px;">
+                    ⏱️ Duração: 6 meses intensivos com encontros semanais
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- INVESTIMENTO -->
+    <section class="investimento" id="investimento">
+        <div class="container">
+            <h2 class="section-title">Investimento</h2>
+            
+            <div class="preco-box">
+                <div class="preco-destaque">Mentoria Completa 3PF's</div>
+                <div class="preco-valor">R$ 6.700</div>
+                <div class="preco-parcelas">ou 12x R$ 692,94 no cartão</div>
+                
+                <a href="#" class="cta-button" style="width: 100%; display: block; text-align: center;">GARANTIR MINHA VAGA</a>
+                
+                <div class="garantia">
+                    <h3>🛡️ Garantia Incondicional de 7 Dias</h3>
+                    <p>Temos total confiança na Metodologia 3PF's. Se dentro de 7 dias você sentir que não é para você, devolvemos 100% do seu investimento sem perguntas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- URGÊNCIA -->
+    <section class="urgencia">
+        <div class="container">
+            <h2>⚠️ VAGAS LIMITADAS</h2>
+            <p>Para manter a qualidade do atendimento individualizado, abrimos apenas 15 vagas por turma.</p>
+            <p style="font-size: 18px; margin-top: 20px;">O próximo concurso da PF está previsto para 2026. Você tem tempo de se preparar DA FORMA CERTA.</p>
+            <a href="#investimento" class="cta-button" style="margin-top: 30px;">CONFIRMAR MINHA VAGA AGORA</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p style="font-size: 14px; opacity: 0.7;">© 2026 Mentoria 3PF's - Todos os direitos reservados</p>
+            <p style="font-size: 14px; opacity: 0.7; margin-top: 10px;">Seja muito bem-vindo(a), futuro(a) colega servidor público.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Animação ao scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.problema-card, .mentor-card, .beneficio-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
